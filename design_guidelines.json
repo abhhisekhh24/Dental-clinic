@@ -1,0 +1,91 @@
+{
+  "theme": "LIGHT",
+  "archetype": "1 (Organic & Earthy)",
+  "emotional_tone": "Calm, reassuring, trustworthy, warm, modern, sophisticated",
+  "typography": {
+    "heading_font": "Cormorant Garamond",
+    "body_font": "Outfit",
+    "scale": {
+      "h1": "text-5xl sm:text-6xl tracking-tight leading-none font-bold",
+      "h2": "text-3xl sm:text-4xl tracking-tight leading-tight font-semibold",
+      "h3": "text-xl sm:text-2xl leading-snug font-medium",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed text-[#66635E]",
+      "small_label": "text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold text-[#4A6B53]"
+    },
+    "installation": "Add Google Fonts: Cormorant Garamond (wght 400,600,700) and Outfit (wght 300,400,500,600)",
+    "rules": "Never use Inter for headings. Use Cormorant Garamond for all H1/H2/H3. Use Outfit for body text and Admin dashboard data."
+  },
+  "colors": {
+    "background_primary": "#FAF9F6",
+    "background_secondary": "#F4EFE6",
+    "surface": "#FFFFFF",
+    "primary": "#4A6B53",
+    "primary_hover": "#3A5441",
+    "accent": "#D47A6A",
+    "text_main": "#1A1A1A",
+    "text_muted": "#66635E",
+    "border": "#E2DCD0",
+    "success": "#2D5A27",
+    "warning": "#B8860B",
+    "error": "#8B0000"
+  },
+  "spacing_and_layout": {
+    "section_padding": "py-24 sm:py-32",
+    "container": "max-w-7xl mx-auto px-6 lg:px-8",
+    "generous_spacing": "gap-8 md:gap-12 lg:gap-16",
+    "marketing_grid": "Asymmetric bento grids. grid-cols-1 md:grid-cols-8 lg:grid-cols-12 with varied spans.",
+    "dashboard_grid": "Dense 'Control Room' grid. grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-4 or gap-6.",
+    "border_radius": "rounded-2xl or rounded-3xl for major containers, rounded-full for buttons. Use rounded-t-full (archways) for hero/portrait images to add organic feel."
+  },
+  "component_guidelines": {
+    "navigation": "Crystal glassmorphism (backdrop-blur-xl bg-white/70) over scrolling content. border-b border-[#E2DCD0]/40. Mobile nav must be accessible.",
+    "hero_section": "Asymmetric layout. Left: Overline label, H1, Body, Primary CTA, Secondary CTA. Right: Hero Image with an arched mask (rounded-t-full). Background: #FAF9F6.",
+    "buttons": "Primary: bg-[#4A6B53] text-white hover:bg-[#3A5441] hover:-translate-y-0.5 transition-transform rounded-full px-8 py-3. Secondary: border border-[#4A6B53] text-[#4A6B53] hover:bg-[#4A6B53]/5 rounded-full px-8 py-3.",
+    "cards_marketing": "Flat surface, bg-[#FFFFFF], 1px subtle border (#E2DCD0), p-8, rounded-3xl. Hover: -translate-y-1, shadow-[0_8px_32px_rgba(74,107,83,0.08)].",
+    "booking_form": "Shadcn based. Customize inputs: bg-[#FAF9F6], border-[#E2DCD0], focus:ring-2 focus:ring-[#4A6B53]/50 focus:border-[#4A6B53] rounded-xl. Use Shadcn Calendar, Select.",
+    "admin_dashboard": "Background #F4EFE6. Cardless or very subtle 1px border cards (bg-white). Table headers text-xs uppercase tracking-wider text-[#66635E]. High density layout.",
+    "footer": "Dark contrast footer. bg-[#1A1A1A] text-[#FAF9F6]. Massive brand text. py-20. Links in text-[#E2DCD0] hover:text-white."
+  },
+  "media": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-[1.5] text-[#4A6B53]"
+    },
+    "images": [
+      {
+        "category": "hero",
+        "url": "https://images.pexels.com/photos/5355921/pexels-photo-5355921.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Clean modern dental clinic interior. Use with rounded-t-[40%] or rounded-t-full arch styling in hero."
+      },
+      {
+        "category": "team_dentist",
+        "url": "https://images.pexels.com/photos/4270090/pexels-photo-4270090.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Professional dentist in scrubs. Use in 'Meet the Team' or About section."
+      },
+      {
+        "category": "testimonials_family",
+        "url": "https://images.unsplash.com/photo-1659352790654-058e9077a4f4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBoYXBweSUyMGZhbWlseSUyMHNtaWxlfGVufDB8fHx8MTc4MjY0OTAwMnww&ixlib=rb-4.1.0&q=85",
+        "description": "Happy smiling family. Use for testimonials/trust building."
+      },
+      {
+        "category": "service_cosmetic",
+        "url": "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMHRlZXRoJTIwc21pbGV8ZW58MHx8fHwxNzgyNjQ5MDAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Close up of clean teeth smile. Use for Cosmetic Dentistry service card."
+      }
+    ]
+  },
+  "testing": {
+    "rules": "All interactive elements MUST include data-testid attribute. Format: kebab-case, role-based.",
+    "examples": ["data-testid='hero-book-cta'", "data-testid='booking-form-submit'", "data-testid='admin-login-btn'", "data-testid='nav-services-link'"]
+  },
+  "instructions_to_main_agent": [
+    "1. Do not use generic medical blue. Strictly follow the provided Organic & Earthy palette (Sage Green, Warm Beige, Terracotta).",
+    "2. Setup Tailwind config with these colors and fonts (Cormorant Garamond + Outfit).",
+    "3. Build the Marketing UI (Home, About, Services, Team, Testimonials, Footer) in App.js or separate route. Use pure HTML/Tailwind for creative asymmetric bento layouts. Apply generous padding (py-24).",
+    "4. Use Shadcn components for the Booking Form (Input, Select, Calendar, Button) but override their default Vercel-like styles to match the warm/organic theme (rounded-xl, sage green rings).",
+    "5. Build the Admin Dashboard on a separate route (e.g., /admin). Use the dense 'Control Room' grid layout. Use Shadcn Tables. Ensure high contrast and readability.",
+    "6. Apply the specific image URLs to their respective sections. Do not use placeholders.",
+    "7. Include data-testid on every interactive element."
+  ]
+}
