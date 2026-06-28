@@ -1,0 +1,31 @@
+{
+  "summary": "First end-to-end smoke test of Janata Dental Clinic. Backend: all 16 API checks pass (health, appointment create + 422 validation, login success+401, /auth/me with Bearer and 401-without-token, admin list/stats/filter, PATCH status valid/invalid/404, DELETE valid/404, unauthed admin → 401). Frontend: home loads with all sections, nav 'Book Visit' scrolls to booking, booking form submits successfully and clears, wrong admin login shows 'Invalid' and stays on /admin/login, correct login redirects to /admin, dashboard renders all 6 stat cards and appointment list, status change persists after reload (verified visually: Playwright-created appointment shows 'Confirmed' after reload), status filter works, logout returns to /admin/login and /admin protected route correctly redirects unauth users back to /admin/login.",
+  "tested_scope": ["backend", "frontend", "auth", "integration"],
+  "passed": [
+    "GET /api/ → 200 with health message",
+    "POST /api/appointments valid → 201 with status='pending'",
+    "POST /api/appointments missing fields → 422",
+    "POST /api/auth/login correct → 200 with {token,user} (cookie set via samesite=none)",
+    "POST /api/auth/login wrong password → 401",
+    "GET /api/auth/me no token → 401; with Bearer → 200",
+    "GET /api/admin/appointments unauth → 401; authed lists all and supports status_filter=pending",
+    "PATCH /api/admin/appointments/{id} → 200 valid, 400 invalid status, 404 unknown id",
+    "DELETE /api/admin/appointments/{id} → 200 valid, 404 unknown id",
+    "GET /api/admin/stats → 200 with total/pending/confirmed/completed/cancelled/today",
+    "Home page loads with hero, services, about, team, reviews/testimonials, booking sections",
+    "Navbar nav-book-cta scrolls to booking section",
+    "Booking form (name/phone/service trigger/date picker/time trigger) submits, shows success toast, clears form",
+    "/admin/login wrong creds → stays on page, shows 'Invalid' error",
+    "/admin/login correct creds → redirects to /admin and renders dashboard",
+    "Admin dashboard shows all 6 stat cards (TOTAL/TODAY/PENDING/CONFIRMED/COMPLETED/CANCELLED) and appointment rows",
+    "Status change via row Select dropdown persists after page reload (Playwright Tester appointment confirmed)",
+    "Status filter (appt-filter-trigger) applies and updates list",
+    "Logout returns to /admin/login; direct revisit of /admin without auth redirects back to /admin/login"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Admin dashboard appointment rows do not expose data-testid (e.g., appointment-row-{id}, status-select-{id}, stats-{label}); tests had to use combobox role and label text. Not a blocker — suggest adding stable testids for future deeper coverage. Stat label text is uppercase in UI (e.g., 'TOTAL', 'TODAY')."
+}
