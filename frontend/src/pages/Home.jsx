@@ -291,53 +291,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TEAM */}
-      <section id="team" className="py-24 lg:py-32 bg-beige">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-end justify-between flex-wrap gap-6 mb-14">
-            <div className="max-w-xl">
-              <div className="text-xs uppercase tracking-[0.25em] text-sage font-semibold">
-                Meet the team
-              </div>
-              <h2 className="font-display text-4xl sm:text-5xl tracking-tight font-semibold mt-4 text-ink">
-                The people behind your smile.
-              </h2>
-            </div>
-            <p className="text-stone max-w-sm">
-              A small, specialist team that genuinely cares — not a factory floor.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {TEAM.map((m) => (
-              <div
-                key={m.name}
-                data-testid={`team-card-${m.name.replace(/\s+/g, "-").toLowerCase()}`}
-                className="group"
-              >
-                <div className="aspect-[3/4] overflow-hidden rounded-t-full rounded-b-3xl border border-bone">
-                  <img
-                    src={m.img}
-                    alt={m.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-                <div className="mt-5 px-2">
-                  <div className="font-display text-2xl font-semibold text-ink">
-                    {m.name}
-                  </div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-sage mt-1">
-                    {m.role}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* TESTIMONIALS */}
-      <section id="testimonials" className="py-24 lg:py-32">
+      <section id="testimonials" className="py-24 lg:py-32 bg-beige">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <div className="text-xs uppercase tracking-[0.25em] text-sage font-semibold">
